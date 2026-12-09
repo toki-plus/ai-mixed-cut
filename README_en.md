@@ -2,7 +2,7 @@
 
 [简体中文](./README.md) | [English](./README_en.md)
 
-An AI-assisted video-workflow case study for authorized content repurposing.
+AI Mixed Cut is a video repurposing case study that shows how content teams can turn authorized source footage into new scripts, narration, and edited videos.
 
 The solution follows a material-analysis, structuring, script recomposition, speech-generation, and video-composition process. It explores how content teams can improve reuse of existing assets while keeping human review in control.
 
