@@ -1,12 +1,22 @@
-# AI Mixed Cut
+# AI Mixed Cut · 把授权素材整理成新视频
 
-[简体中文](./README.md) | [English](./README_en.md)
+[English](./README_en.md)
 
-AI Mixed Cut 是一份 AI 视频再编辑案例，展示内容团队如何把已获授权的视频素材整理成新脚本、配音和视频。
+手里的素材很多，做一个新主题却常要从头找镜头。这个案例展示如何把素材整理成可检索的主题、叙事框架和片段，再据此制作新脚本、旁白与画面。
 
-该方案围绕“素材分析—结构化整理—脚本重组—语音生成—视频合成”设计，用于探索内容团队如何在保留人工审核的前提下，提高已有素材的整理与再生产效率。
+公开的是方案说明和桌面界面展示，适合参考工作流设计。
 
-> 本仓库是经过整理的公开技术案例，包含方案说明和界面展示，不包含完整实现代码。案例中的素材必须具备合法使用和改编权限。
+## 实际使用示例
+
+给一批素材设定新选题，先查找可用片段，再核对新脚本与原素材的关系。合成后确认画面、旁白和来源都符合编辑要求。
+
+## 界面与操作演示
+
+<p align="center">
+  <img src="./images/cover_software.png" alt="软件主界面" width="800"/>
+  <br>
+  <em>软件主界面：内容分析、脚本重组、音频生成、视频合成的模块化工作流清晰可见。</em>
+</p>
 
 ## 问题背景
 
@@ -63,14 +73,6 @@ Authorized source material
 - 将浏览器自动化、模型调用和媒体处理划分为独立边界
 - 对外部服务失败、超时和接口变更预留恢复机制
 
-## 📸 软件截图
-
-<p align="center">
-  <img src="./images/cover_software.png" alt="软件主界面" width="800"/>
-  <br>
-  <em>软件主界面：内容分析、脚本重组、音频生成、视频合成的模块化工作流清晰可见。</em>
-</p>
-
 ## 当前状态
 
 本仓库用于展示工作流设计与产品原型。由于实现中包含第三方服务配置及非公开业务逻辑，完整代码未在此仓库发布。
@@ -97,10 +99,10 @@ Authorized source material
 
 See [LICENSE](./LICENSE).
 
+## 收藏项目
 
-## 金融与量化项目
+如果你也在做素材库和内容再创作流程，欢迎 Star 这份案例。
 
-如果你也关注金融市场、量化交易或交易工具，欢迎查看我在 [TokiQuantLab](https://github.com/TokiQuantLab) 发布的项目。
+## 作者主页
 
-- [Toki Finance Daily · 财经日报](https://github.com/TokiQuantLab/toki-finance-daily) — 财经新闻、经济日历与市场数据，整理成日报长图和研究网页。
-- [TokiQuantLab EA · MT5 交易助手](https://github.com/TokiQuantLab/toki-mt5-trading-assistant) — 在 MT5 图表上绘图、分批挂单和管理仓位，提供模拟账户体验版。
+想看我做的其他工具，或对金融市场和量化交易感兴趣，欢迎访问 [Toki 的 GitHub 主页](https://github.com/toki-plus)。

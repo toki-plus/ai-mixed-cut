@@ -1,12 +1,22 @@
-# AI Mixed Cut
+# AI Mixed Cut · From an authorized media library to a new video
 
-[简体中文](./README.md) | [English](./README_en.md)
+[简体中文](./README.md)
 
-AI Mixed Cut is a video repurposing case study that shows how content teams can turn authorized source footage into new scripts, narration, and edited videos.
+When a team has a large library, finding material for a new topic can take longer than editing it. This case study shows how to organize authorized footage into topics, narrative structures, and shots, then turn the selected material into a new script, voiceover, and video.
 
-The solution follows a material-analysis, structuring, script recomposition, speech-generation, and video-composition process. It explores how content teams can improve reuse of existing assets while keeping human review in control.
+The public repository contains the workflow write-up and a desktop screenshot. Use it as a workflow design reference.
 
-> This repository is a curated public case study. It contains the solution description and interface examples, but not the complete implementation. All source material must be legally authorized for use and adaptation.
+## Example workflow
+
+Start with a new topic, find useful shots in the library, and check how the draft script relates to the source material. Review the picture, narration, and provenance after assembly.
+
+## Screenshots and demo
+
+<p align="center">
+  <img src="./images/cover_software.png" alt="Main application interface" width="800"/>
+  <br>
+  <em>Main interface: the modular workflow — content analysis, script recomposition, audio generation, and video composition — is visible at a glance.</em>
+</p>
 
 ## Problem Context
 
@@ -63,14 +73,6 @@ Authorized source material
 - Separate browser automation, model calls, and media processing into clear boundaries
 - Plan for external-service failures, timeouts, and interface changes
 
-## 📸 Screenshots
-
-<p align="center">
-  <img src="./images/cover_software.png" alt="Main application interface" width="800"/>
-  <br>
-  <em>Main interface: the modular workflow — content analysis, script recomposition, audio generation, and video composition — is visible at a glance.</em>
-</p>
-
 ## Project Status
 
 This repository presents the workflow design and product prototype. The complete implementation is not public because it contains third-party configuration and non-public business logic.
@@ -97,10 +99,10 @@ This repository presents the workflow design and product prototype. The complete
 
 See [LICENSE](./LICENSE).
 
+## Save this project
 
-## Finance and Quantitative Projects
+Star this case study if you are designing a media library or a reuse workflow of your own.
 
-If you’re interested in financial markets, quantitative trading, or trading tools, explore my work at [TokiQuantLab](https://github.com/TokiQuantLab).
+## About the author
 
-- [Toki Finance Daily](https://github.com/TokiQuantLab/toki-finance-daily) — A daily market brief with financial news, economic events, and technical data.
-- [TokiQuantLab EA](https://github.com/TokiQuantLab/toki-mt5-trading-assistant) — An MT5 workspace for charting, batch orders, and position management, with a demo-account edition.
+Explore my other tools, MetaTrader projects, and market research on [Toki’s GitHub profile](https://github.com/toki-plus).
