@@ -1,16 +1,24 @@
-# AI Mixed Cut · From an authorized media library to a new video
+# AI Mixed Cut · From reference scripts to batch video exports
 
 [简体中文](./README.md)
 
-When a team has a large library, finding material for a new topic can take longer than editing it. This case study shows how to organize authorized footage into topics, narrative structures, and shots, then turn the selected material into a new script, voiceover, and video.
+AI Mixed Cut is an AI-assisted video editing workflow. It organizes reference transcripts into topics, narrative structures, and notable lines, then uses that library to draft scripts for a new topic. Review one draft in the app, or choose a voice and local footage to render subtitled videos in a batch.
 
-The public repository contains the workflow write-up and a desktop screenshot. Use it as a workflow design reference.
+[Screenshot](#screenshots-and-demo) · [Walkthrough](#from-transcripts-to-batch-rendering) · [Outputs](#output-files) · [Contact](#contact)
 
-[Screenshots](#screenshots-and-demo) · [Workflow](#using-the-interface-and-workflow) · [Contact](#contact)
+## Background
+
+Even with reference material and licensed footage on hand, producing a video on a new topic takes time. Someone still has to organize the story, choose shots, record narration, and align the subtitles. This workflow handles references and local footage in separate stages. Review the new script before spending time on rendering.
+
+## Who it is for
+
+- Creators adapting material into new narrated videos.
+- Teams with an authorized footage library that want to explore batch narration, subtitles, and editing.
+- Developers studying how to keep script and output review in an AI-assisted editing process.
 
 ## Example workflow
 
-Start with a new topic, find useful shots in the library, and check how the draft script relates to the source material. Review the picture, narration, and provenance after assembly.
+Suppose you want two educational clips on the same topic. Organize a few reference transcripts, extract useful narrative structures, and draft one script to review its focus. Then choose a suitable group of local footage, select a voice, and render the batch. Compare the exported videos with the accompanying text to check the subtitles and visuals.
 
 ## Screenshots and demo
 
@@ -20,84 +28,33 @@ Start with a new topic, find useful shots in the library, and check how the draf
   <em>Main interface: the modular workflow — content analysis, script recomposition, audio generation, and video composition — is visible at a glance.</em>
 </p>
 
-## Using the interface and workflow
+## From transcripts to batch rendering
 
-### Organize usable footage
+### Extract reference transcripts
 
-The screenshot starts with source material, draft text, and settings. Identify which footage can be reused, what it says, and where each moment appears. Keep source references so reviewers can locate the original context.
+Sign in to or refresh the Doubao session in the app. Paste one authorized Douyin reference share link per line and start extraction. Readable transcripts go into `extracted_scripts.json`. Unparseable links and videos without usable transcripts are skipped. The interface also requires a valid local footage directory for standalone text steps.
 
-### Build a new script from the library
+### Build a library and review one script
 
-The case study organizes topics, narrative structures, and quotes separately. Choose a new topic, pick a structure, and use the footage to draft the script and title. The script and subtitles give editors intermediate material to review.
+The analysis step separates the input into topics, narrative structures, and notable lines, saved as `topics.json`, `frameworks.json`, and `golden_sentences.json`. If you already have a usable library, you can go straight to script generation. A single draft appears in the app with a title, tags, narration, and cover text, so you can edit it before rendering.
 
-### Assemble and review
+### Choose narration and footage, then render
 
-Review narration, subtitles, and shots separately. After assembly, check for misleading cuts, subtitle errors, and proper rights to each clip. These steps describe the published case study and interface.
+Pick a voice and configure at least one valid local footage group. Set the total video count and the number of items to handle per batch. The renderer selects MP4 or MOV clips from the footage groups, cuts and assembles them, and can add titles, subtitles, and background music. Reference links supply transcripts. The video clips come from the local footage groups.
 
-## Problem Context
+## Output files
 
-Content teams often accumulate large volumes of video, copy, and audio without a consistent structure. Finding relevant segments, organizing themes, drafting new scripts, and assembling outputs requires repetitive work across several tools.
+| Location | Contents |
+| --- | --- |
+| Library JSON files | Extracted transcripts, topics, structures, and notable lines for review. |
+| `output/stage_content` | Structured scripts, MP3 narration, and SRT subtitles used for rendering. |
+| `output/final` | Rendered videos. The app also attempts to write a matching TXT with the title, tags, narration, and cover text. |
 
-The solution separates the workflow into independently verifiable modules with explicit inputs and outputs.
+The writing service retries some timeouts, and each narration item can be attempted up to three times. Failure in a required stage stops the batch. Individual narration or rendering failures are logged. Progress counts scheduled work, so check the final output folder for the number of videos actually produced.
 
-## Intended Users
+## Availability
 
-- Content operations teams managing large historical media libraries
-- Editors breaking long-form content into focused topics
-- Product and technical teams validating AI-assisted content workflows
-
-## Solution Flow
-
-```text
-Authorized source material
-    -> Content extraction
-    -> Structure analysis
-    -> Material library
-    -> Script recomposition
-    -> Speech generation
-    -> Video composition
-    -> Human review
-```
-
-## Main Modules
-
-### 1. Content Analysis and Structured Material Library
-
-- Extract editable text and timeline information while preserving source references for traceability and review.
-- Deconstruct video content along three dimensions into a reusable, structured material library:
-  - **Topic decomposition**: distills core subjects, target audiences, and value propositions into `topics.json`;
-  - **Framework decomposition**: abstracts narrative structures and content formulas into `frameworks.json`;
-  - **Sentence decomposition**: curates high-quality, broadly applicable sentences into `golden_sentences.json`.
-- The library is persisted as JSON files that later modules can read independently, and that editors can curate and version.
-
-### 2. Script Recomposition and Audio Generation
-
-- Combine "topic + framework + sentence" entries from the library and generate candidate scripts with a model under explicit content constraints; titles and tags are drafts only and require human approval before use.
-- Integrate Edge TTS for multilingual voices with adjustable speed, pitch, and volume; timeline-aligned `.srt` subtitles are produced alongside the audio.
-- Subtitles go through a second-pass segmentation step that optimizes line breaks by semantics and layout. All intermediate files are preserved so editors can revise and re-run downstream steps.
-
-### 3. Video Composition
-
-- Manage multiple source folders by topic; assemble clips sequentially or randomly, with per-clip fixed, randomized, or original durations.
-- Optional visual treatments — LUT color grading, dynamic zoom, random rotation, background blur, mask overlays, and `xfade` transitions — support differentiated re-creation of source material.
-- NVIDIA (NVENC) hardware encoding accelerates rendering; parameterized rendering and batch-task entry points are provided, and each module can run independently for debugging and verification.
-
-## Technical Considerations
-
-- Treat AI outputs as candidates, not publish-ready material
-- Preserve source, authorization, and processing records
-- Separate browser automation, model calls, and media processing into clear boundaries
-- Plan for external-service failures, timeouts, and interface changes
-
-## Project Status
-
-This repository presents the workflow design and product prototype. The complete implementation is not public because it contains third-party configuration and non-public business logic.
-
-## Responsible Use
-
-- Process only text, audio, and video with appropriate authorization.
-- AI-generated content requires factual, copyright, and brand review.
-- Users must comply with platform rules, provider terms, and applicable laws.
+This repository contains the public write-up and desktop screenshots. The workflow was checked against a historical source copy. Use materials you have permission to adapt, and review the factual claims, footage, and subtitles before publishing.
 
 ## 📂 More Projects
 
