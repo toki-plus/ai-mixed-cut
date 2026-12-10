@@ -6,6 +6,8 @@ When a team has a large library, finding material for a new topic can take longe
 
 The public repository contains the workflow write-up and a desktop screenshot. Use it as a workflow design reference.
 
+[Screenshots](#screenshots-and-demo) · [Workflow](#using-the-interface-and-workflow) · [Contact](#contact)
+
 ## Example workflow
 
 Start with a new topic, find useful shots in the library, and check how the draft script relates to the source material. Review the picture, narration, and provenance after assembly.
@@ -17,6 +19,20 @@ Start with a new topic, find useful shots in the library, and check how the draf
   <br>
   <em>Main interface: the modular workflow — content analysis, script recomposition, audio generation, and video composition — is visible at a glance.</em>
 </p>
+
+## Using the interface and workflow
+
+### Organize usable footage
+
+The screenshot starts with source material, draft text, and settings. Identify which footage can be reused, what it says, and where each moment appears. Keep source references so reviewers can locate the original context.
+
+### Build a new script from the library
+
+The case study organizes topics, narrative structures, and quotes separately. Choose a new topic, pick a structure, and use the footage to draft the script and title. The script and subtitles give editors intermediate material to review.
+
+### Assemble and review
+
+Review narration, subtitles, and shots separately. After assembly, check for misleading cuts, subtitle errors, and proper rights to each clip. These steps describe the published case study and interface.
 
 ## Problem Context
 
@@ -95,11 +111,11 @@ This repository presents the workflow design and product prototype. The complete
 - [AB-Video-Deduplicator](https://github.com/toki-plus/AB-Video-Deduplicator) — Experimental video re-creation tool based on high-frame-rate blending
 - [netease-downloader](https://github.com/toki-plus/netease-downloader) — Netease Cloud Music desktop downloader: QR login, queue, ID3 tagging
 
-## Get in touch
+## Contact
 
-If this case study helped you organize a footage library of your own, I’d appreciate a star. Drop me a note if you’re working on something similar or want to collaborate.
+If you’re interested in this project, consider giving it a star. Your support encourages me to keep improving it.
 
-My email and other projects are on [my GitHub profile](https://github.com/toki-plus). You’re welcome to email me about working together, too.
+If you’d like to learn more, share feedback, or discuss a collaboration, you can reach me through [my GitHub profile](https://github.com/toki-plus).
 
 ## License
 
