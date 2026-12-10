@@ -1,60 +1,88 @@
-# AI Mixed Cut · From reference scripts to batch video exports
+# AI Mixed Cut
 
-[简体中文](./README.md)
+[简体中文](./README.md) · [English](./README_en.md)
 
-AI Mixed Cut is an AI-assisted video editing workflow. It organizes reference transcripts into topics, narrative structures, and notable lines, then uses that library to draft scripts for a new topic. Review one draft in the app, or choose a voice and local footage to render subtitled videos in a batch.
+Turn narration from authorized reference videos into a reusable library of **topics, narrative frameworks, and memorable lines**. Recombine those elements into new scripts, then batch-render reviewable vertical videos with local footage, voiceovers, and subtitles.
 
-[Screenshot](#screenshots-and-demo) · [Walkthrough](#from-transcripts-to-batch-rendering) · [Outputs](#output-files) · [Contact](#contact)
+> This repository documents the desktop workflow, features, and interface. The full implementation and runtime configuration are private.
 
-## Background
-
-Even with reference material and licensed footage on hand, producing a video on a new topic takes time. Someone still has to organize the story, choose shots, record narration, and align the subtitles. This workflow handles references and local footage in separate stages. Review the new script before spending time on rendering.
-
-## Who it is for
-
-- Creators adapting material into new narrated videos.
-- Teams with an authorized footage library that want to explore batch narration, subtitles, and editing.
-- Developers studying how to keep script and output review in an AI-assisted editing process.
-
-## Example workflow
-
-Suppose you want two educational clips on the same topic. Organize a few reference transcripts, extract useful narrative structures, and draft one script to review its focus. Then choose a suitable group of local footage, select a voice, and render the batch. Compare the exported videos with the accompanying text to check the subtitles and visuals.
-
-## Screenshots and demo
+**Contents** · [Who it is for](#background-and-audience) · [Features](#features) · [Workflow](#workflow) · [Outputs](#output-files) · [FAQ](#faq) · [Contact](#contact)
 
 <p align="center">
-  <img src="./images/cover_software.png" alt="Main application interface" width="800"/>
-  <br>
-  <em>Main interface: the modular workflow — content analysis, script recomposition, audio generation, and video composition — is visible at a glance.</em>
+  <img src="https://raw.githubusercontent.com/toki-plus/ai-mixed-cut/main/images/cover_software.png" alt="AI Mixed Cut desktop interface with script, audio, video, and run controls" width="800"/>
 </p>
 
-## From transcripts to batch rendering
+## Background and Audience
 
-### Extract reference transcripts
+Teams often have useful videos and scripts on hand. Making a new piece still means finding a topic and narrative structure, drafting new copy, and moving files among voiceover, subtitle, and editing tools. AI Mixed Cut saves the results of script breakdown as independent files, so useful writing patterns can carry into future batches. Voice synthesis and rendering then use the same desktop workflow.
 
-Sign in to or refresh the Doubao session in the app. Paste one authorized Douyin reference share link per line and start extraction. Readable transcripts go into `extracted_scripts.json`. Unparseable links and videos without usable transcripts are skipped. The interface also requires a valid local footage directory for standalone text steps.
-
-### Build a library and review one script
-
-The analysis step separates the input into topics, narrative structures, and notable lines, saved as `topics.json`, `frameworks.json`, and `golden_sentences.json`. If you already have a usable library, you can go straight to script generation. A single draft appears in the app with a title, tags, narration, and cover text, so you can edit it before rendering.
-
-### Choose narration and footage, then render
-
-Pick a voice and configure at least one valid local footage group. Set the total video count and the number of items to handle per batch. The renderer selects MP4 or MOV clips from the footage groups, cuts and assembles them, and can add titles, subtitles, and background music. Reference links supply transcripts. The video clips come from the local footage groups.
-
-## Output files
-
-| Location | Contents |
+| Audience | What it helps with |
 | --- | --- |
-| Library JSON files | Extracted transcripts, topics, structures, and notable lines for review. |
-| `output/stage_content` | Structured scripts, MP3 narration, and SRT subtitles used for rendering. |
-| `output/final` | Rendered videos. The app also attempts to write a matching TXT with the title, tags, narration, and cover text. |
+| Content teams with an authorized library | Reuse themes and structures from older scripts and apply consistent voice, subtitle, and render settings across a batch |
+| Video editors and copy editors | Preview a narration draft, assemble clips from multiple folders, and retain separate MP3 and SRT files |
+| Product and engineering teams | Inspect inputs and outputs at each stage and identify where service dependencies and human review affect the workflow |
 
-The writing service retries some timeouts, and each narration item can be attempted up to three times. Failure in a required stage stops the batch. Individual narration or rendering failures are logged. Progress counts scheduled work, so check the final output folder for the number of videos actually produced.
+## Highlights and Positioning
 
-## Availability
+- **A reusable writing library.** Each breakdown produces three JSON files that future batches can load independently.
+- **Preview one script before running a batch.** A single reconstruction displays a reviewable draft and its metadata. Batch processing reuses the library and the same media settings.
+- **Local footage groups.** Users choose which folders supply footage, group order, and how clips are cut. Reference links supply narration text. Footage for the finished video comes from the configured local groups.
+- **Finished video and editable intermediate files.** MP3, SRT, MP4, and copy files can be handed off separately for further editing.
 
-This repository contains the public write-up and desktop screenshots. The workflow was checked against a historical source copy. Use materials you have permission to adapt, and review the factual claims, footage, and subtitles before publishing.
+| Workflow | Best suited to |
+| --- | --- |
+| [General-purpose timeline editor](https://www.capcut.com/tools/script-to-video-maker) | Shot-by-shot editing, timeline adjustments, or producing a video from a script |
+| [AI TTV Workflow](https://github.com/toki-plus/ai-ttv-workflow) | Making narrated videos from supplied or manually edited copy with cover and visual settings |
+| **AI Mixed Cut** | Extracting reusable structures from multiple references, drafting new scripts, and assembling narrated vertical videos in batches from local footage |
+
+## Features
+
+| Area | Capabilities and controls |
+| --- | --- |
+| Reference extraction | Use a Doubao session and one authorized Douyin share link per line. Successful narration extractions are saved as JSON |
+| Script breakdown | Distill topics, intended audiences, and value propositions. Capture narrative frameworks and reusable lines |
+| Script reconstruction | Combine elements from the three library files into a narration draft, video title, tags, and main and secondary cover text. Preview a single draft |
+| Voice synthesis | Filter Edge TTS voices by language and gender, and adjust speed, volume, and pitch. Audio is saved as MP3 |
+| Subtitles | Generate time-aligned SRT and adjust line breaks before rendering. Choose titles, subtitles, both, or neither |
+| Footage groups | Select MP4 or MOV clips from local folders. Keep or shuffle group order. Use original length, a fixed cut, or a cut at a random offset |
+| Visual and audio options | Choose transitions, background blur, zoom and pan, fades, color adjustments, picture-in-picture, masks, and a progress overlay. Optional local background music has a volume control |
+| Batch processing and encoding | Set total quantity, items per batch, and rendering concurrency. View logs, progress and resource usage. FFmpeg outputs 1080 × 1920 portrait H.264 video with CPU encoding or NVIDIA NVENC on supported hardware |
+
+## Workflow
+
+1. **Prepare inputs.** Gather authorized reference links and configure a valid local folder for each footage group. Standalone script actions in the desktop UI also check the configured folders.
+2. **Extract and break down.** Sign in to Doubao or refresh the session. Paste one link per line, then run extraction and breakdown. Reuse the three library files when they already contain usable material.
+3. **Preview a new draft.** Run a single reconstruction and review the title, tags, narration, and cover copy. Use the preview to choose the footage and style for the batch.
+4. **Set up media.** Choose a voice, group order, and clip duration. Set up titles, subtitles, music, and transitions as needed.
+5. **Run and review.** Set the total number and batch size, then start the workflow. Open the output directory to inspect the completed videos and accompanying files.
+
+## Output Files
+
+| Path | Contents |
+| --- | --- |
+| `output/stage_content/extracted_scripts.json` | Successfully extracted reference narration |
+| `output/stage_content/topics.json`, `frameworks.json`, `golden_sentences.json` | The three script library files |
+| `output/stage_content/mp3/` and `output/stage_content/srt/` | Generated voiceovers and time-aligned subtitles |
+| `output/final/<index>_<title>.mp4` | Finished vertical video |
+| `output/final/<index>_<title>.txt` | Companion copy written when possible with title, tags, narration, and cover text |
+
+## Architecture
+
+```text
+PyQt desktop interface → batch controller
+├─ Doubao session → extraction, breakdown, reconstruction → JSON script library
+├─ Edge TTS → MP3 and SRT
+└─ Local footage + voiceover + subtitles → FFmpeg → MP4 and companion copy
+```
+
+Script generation depends on the external session. Extraction skips responses that are unusable or contain no script. Certain timeouts can be retried, and each voiceover gets up to three attempts. A failed critical step can stop the workflow. Individual audio or video failures are logged, while successful items can still produce files.
+
+## FAQ
+
+- **Can I start with reconstruction?** Yes, once all three library files exist, parse successfully, and contain usable entries. Run a single preview to evaluate the library for the next batch.
+- **Why are subtitles, titles, or music missing?** Check the render mode and the required resources. Text overlays need fonts, subtitles need an SRT file, and background music needs a usable local audio file.
+- **Why did I get fewer videos than requested?** The quantity is a target. Footage, voiceover, or render failures can reduce the final count. Check the output directory and logs.
+- **What can I reuse?** Use text, audio, fonts, and footage you have permission to adapt. Review generated copy and videos before publishing.
 
 ## 📂 More Projects
 
@@ -68,12 +96,14 @@ This repository contains the public write-up and desktop screenshots. The workfl
 - [AB-Video-Deduplicator](https://github.com/toki-plus/AB-Video-Deduplicator) — Experimental video re-creation tool based on high-frame-rate blending
 - [netease-downloader](https://github.com/toki-plus/netease-downloader) — Netease Cloud Music desktop downloader: QR login, queue, ID3 tagging
 
-## Contact
-
-If you’re interested in this project, consider giving it a star. Your support encourages me to keep improving it.
-
-If you’d like to learn more, share feedback, or discuss a collaboration, you can reach me through [my GitHub profile](https://github.com/toki-plus).
-
 ## License
 
-See [LICENSE](./LICENSE).
+The public repository uses the MIT License. See [LICENSE](https://github.com/toki-plus/ai-mixed-cut/blob/main/LICENSE) for the terms.
+
+## Contact
+
+- Email · [toki.lai@outlook.com](mailto:toki.lai@outlook.com)
+- GitHub · [@toki-plus](https://github.com/toki-plus)
+- WeChat · Scan the code and include the project name and the reason for reaching out.
+
+<img src="https://raw.githubusercontent.com/toki-plus/ai-ttv-workflow/main/assets/images/wechat.png" alt="Toki’s WeChat contact QR code" width="180"/>
