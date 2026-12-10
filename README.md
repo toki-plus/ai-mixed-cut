@@ -95,14 +95,12 @@ Authorized source material
 - [AB-Video-Deduplicator](https://github.com/toki-plus/AB-Video-Deduplicator) — 基于高帧率抽帧混合的视频再创作实验工具
 - [netease-downloader](https://github.com/toki-plus/netease-downloader) — 网易云音乐下载桌面应用：扫码登录、下载队列、ID3 元数据写入
 
-## License
+## 联系我
 
-See [LICENSE](./LICENSE).
+如果这个案例对你整理素材库有帮助，欢迎点个 Star。你也在做类似的事，或者有合作想法，可以来找我聊聊。
 
-## 收藏项目
+[我的 GitHub 主页](https://github.com/toki-plus)上有联系方式和其他项目。有合作想法也可以发邮件给我。
 
-如果你也在做素材库和内容再创作流程，欢迎 Star 这份案例。
+## 许可证
 
-## 作者主页
-
-想看我做的其他工具，或对金融市场和量化交易感兴趣，欢迎访问 [Toki 的 GitHub 主页](https://github.com/toki-plus)。
+详见仓库中的 [LICENSE](./LICENSE)。

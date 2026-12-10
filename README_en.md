@@ -95,14 +95,12 @@ This repository presents the workflow design and product prototype. The complete
 - [AB-Video-Deduplicator](https://github.com/toki-plus/AB-Video-Deduplicator) — Experimental video re-creation tool based on high-frame-rate blending
 - [netease-downloader](https://github.com/toki-plus/netease-downloader) — Netease Cloud Music desktop downloader: QR login, queue, ID3 tagging
 
+## Get in touch
+
+If this case study helped you organize a footage library of your own, I’d appreciate a star. Drop me a note if you’re working on something similar or want to collaborate.
+
+My email and other projects are on [my GitHub profile](https://github.com/toki-plus). You’re welcome to email me about working together, too.
+
 ## License
 
 See [LICENSE](./LICENSE).
-
-## Save this project
-
-Star this case study if you are designing a media library or a reuse workflow of your own.
-
-## About the author
-
-Explore my other tools, MetaTrader projects, and market research on [Toki’s GitHub profile](https://github.com/toki-plus).
